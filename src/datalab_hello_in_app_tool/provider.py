@@ -1,4 +1,4 @@
-"""Provider for the in-app Hello World datalab tool."""
+"""Tool provider for Hello in-app, installed in the datalab API."""
 
 from pathlib import Path
 
@@ -18,7 +18,7 @@ FRONTEND_DIRECTORY = Path(__file__).parent / "static" / "frontend"
 
 @TOOL_BLUEPRINT.get("/frontend/tool.js")
 def frontend_entrypoint():
-    """Serve the compiled in-app Hello World bundle."""
+    """Serve the compiled frontend bundle."""
     response = send_from_directory(FRONTEND_DIRECTORY, "tool.js")
     response.headers["Cache-Control"] = "no-cache"
     response.headers["X-Content-Type-Options"] = "nosniff"
@@ -26,12 +26,12 @@ def frontend_entrypoint():
 
 
 class HelloInAppToolProvider(ToolProvider):
-    """Expose a minimal in-app tool through datalab's tool catalog."""
+    """Expose Hello in-app as an in-app tool in datalab."""
 
     id = TOOL_ID
     metadata = ToolMetadata(
         name="Hello in-app",
-        description="Print one datalab-backed message inside the web app.",
+        description="Show the signed-in user and how many samples they can access.",
         version=__version__,
         icon="laptop-code",
         ui=InAppToolUI(),

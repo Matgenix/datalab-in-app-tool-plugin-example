@@ -1,8 +1,8 @@
 # Installation
 
-This plugin runs trusted Python in the datalab API and trusted JavaScript in
-signed-in users' pages. Review the selected release, Python and frontend
-dependencies, lockfile, and compiled bundle before installation or upgrade.
+The tool provider runs trusted Python in the datalab API, and its frontend
+bundle runs in the signed-in datalab webapp. Review the release, Python and
+frontend dependencies, lockfile, and bundle before installation or upgrade.
 
 ## Install in datalab
 
@@ -23,9 +23,9 @@ cd pydatalab
 uv run invoke dev.install
 ```
 
-Restart a native API, or rebuild and recreate the Docker images. Sign in as a
-normal user, open **Tools**, and confirm that **Hello in-app** displays the user
-and accessible sample count.
+Restart the datalab API, or rebuild the Docker images and recreate the
+containers. Sign in as a normal user, open **Tools**, and confirm that
+**Hello in-app** greets you and shows the number of samples you can access.
 
 Use datalab's
 [plugin operations guide](https://docs.datalab-org.io/en/latest/plugins/#installing-and-maintaining-plugins)
@@ -54,4 +54,4 @@ Commit `frontend/yarn.lock` and
 `src/datalab_hello_in_app_tool/static/frontend/tool.js`.
 
 For integration testing, change the Git source above to an editable path to
-this checkout, rerun `uv run invoke dev.install`, and restart datalab.
+this checkout, rerun `uv run invoke dev.install`, and restart the datalab API.

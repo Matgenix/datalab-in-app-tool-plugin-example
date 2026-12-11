@@ -10,11 +10,10 @@ navigation. It demonstrates the frontend SDK without adding custom data routes.
 3. Confirm that the page greets you and shows how many samples your account can
    access.
 
-The number is permission-filtered by datalab. If the tool is absent from the
-complete Tools catalog, ask the deployment administrator whether the plugin is
-installed and enabled. If its page cannot load the module, the administrator
-should verify that the compiled frontend bundle was included in the installed
-release.
+The count reflects your datalab permissions. If the tool is absent from
+**Tools → All tools**, ask the deployment administrator whether the plugin is
+installed and the tool is enabled. If the page cannot load the frontend bundle,
+ask them to check that the installed release includes it.
 
 Deployment administrators should follow the repository's
 [installation guide](https://github.com/Matgenix/datalab-in-app-tool-plugin-example/blob/main/INSTALL.md).
